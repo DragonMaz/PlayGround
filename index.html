@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#07090c" />
+  <title>FRACTURED — No dimension holds</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="game-root">
+    <canvas id="world"></canvas>
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+    <div id="title-screen" class="screen">
+      <div class="title-noise">SIGNAL LOSS // 00:00:00</div>
+      <div class="title-content">
+        <div class="eyebrow"><span class="live-dot"></span> DIMENSIONAL BREACH DETECTED <span class="eyebrow-line"></span> CASE 07—R</div>
+        <h1>FRACT<span class="title-cut">U</span>RED</h1>
+        <p class="title-sub">NO DIMENSION HOLDS.</p>
+        <div class="title-rule"><span></span><i>ASYMMETRICAL SURVIVAL HORROR</i><span></span></div>
+        <p class="intro-copy">The seams are coming apart. Restore the anchors.<br><b>Do not let it see you.</b></p>
+        <div class="loadout">
+          <div class="loadout-head">SELECT YOUR SURVIVOR <span>01 / 02</span></div>
+          <div class="character-picks">
+            <button class="char-pick active" data-char="cryfrin"><span class="pick-mark">◢</span><strong>CRYFRIN</strong><small>THE OUTSIDER <i>·</i> GLITCH HEAL</small></button>
+            <button class="char-pick" data-char="chef"><span class="pick-mark">◉</span><strong>CHEF JEFF</strong><small>THE PROVIDER <i>·</i> SUPPLY DROP</small></button>
+          </div>
+        </div>
+        <div class="launch-row"><button id="start-button" class="launch-button"><span>ENTER THE FRACTURE</span><b>↗</b></button><span class="launch-note">SOLO SIMULATION <i>·</i> 1—4 SURVIVORS</span></div>
+        <div class="controls-note"><span>WASD</span> MOVE <span>SHIFT</span> RUN <span>E</span> INTERACT <span>MOUSE</span> LOOK</div>
+      </div>
+      <div class="title-side">FRACTURE STUDY <b>001—04</b><span>THE WORLD IS NOT WHERE YOU LEFT IT</span></div>
+      <div class="title-bottom"><span>BUILT FOR THE LOST</span><span>EARTH // UNSTABLE</span><span>V 0.9.4 — INTERNAL</span></div>
+    </div>
+    <div id="hud" class="hud hidden">
+      <div class="hud-top">
+        <div class="brand-mark"><span>F</span><small>FRACTURED<br><i>FIELD SYSTEM</i></small></div>
+        <div class="round-readout"><span class="hud-label">SURVIVAL WINDOW</span><strong id="timer">04:00</strong><i>·</i><span id="map-name">BROKEN SUBURB</span></div>
+        <button id="menu-button" class="icon-button" aria-label="Return to menu">Ⅱ</button>
+      </div>
+      <div class="objective-panel">
+        <div class="panel-kicker"><span class="signal-icon">⌁</span> REALITY ANCHORS <span class="panel-count" id="objective-count">00 / 03</span></div>
+        <div class="objective-track"><span id="objective-progress"></span></div>
+        <p id="objective-hint">Find the anchors. Hold <b>E</b> to stabilize.</p>
+      </div>
+      <div class="threat-indicator"><span class="threat-sigil">△</span><div><small>ENTITY PROXIMITY</small><span class="threat-bars"><i></i><i></i><i></i><i></i><i></i></span></div><b id="threat-text">LOW</b></div>
+      <div class="survivor-card"><div class="portrait" id="portrait-symbol">◢</div><div><b id="survivor-label">CRYFRIN</b><small>SUBJECT ZERO <span>•</span> HUNTING</small><div class="health-line"><i id="health-fill"></i></div></div></div>
+      <div id="prompt" class="prompt hidden"><span class="prompt-key">E</span><span id="prompt-text">STABILIZE ANCHOR</span><span class="prompt-meter"><i id="prompt-meter"></i></span></div>
+      <div id="toast" class="toast"></div>
+      <div class="crosshair"><i></i><b></b></div>
+      <div class="hud-bottom"><div class="ability"><span class="ability-key" id="ability-key">Q</span><span><b id="ability-name">AFTERIMAGE</b><small id="ability-desc">REPAIR THE FRACTURED</small></span><div class="cooldown" id="ability-cooldown"></div></div><div class="objective-direction" id="direction">ANCHOR SIGNAL <b>···</b></div><div class="coin-readout"><span>◈</span> <b id="coins">000</b> <small>SHARDS</small><i>+</i><b id="xp">000</b><small>XP</small></div></div>
+      <div class="mobile-controls" id="mobile-controls"><div class="joystick" id="joystick"><div class="joy-knob" id="joy-knob"></div></div><div class="touch-actions"><button id="touch-run" class="touch-action">RUN</button><button id="touch-interact" class="touch-action interact-action">HOLD<br><b>E</b></button><button id="touch-ability" class="touch-action">Q</button></div><div class="look-zone" id="look-zone"></div></div>
+      <div id="round-end" class="round-end hidden"><div class="end-kicker">FRACTURE EVENT // CONCLUDED</div><h2 id="end-title">YOU ESCAPED</h2><p id="end-copy">The breach closes. For now.</p><div class="reward-row"><span>REWARD <b id="reward-coins">+120</b> SHARDS</span><span>EXPERIENCE <b id="reward-xp">+300</b> XP</span></div><button id="restart-button" class="launch-button"><span>RUN IT BACK</span><b>↗</b></button></div>
+    </div>
+    <div class="corner-coordinate">LAT 04° 32' N <i>//</i> DIMENSION UNKNOWN</div>
+  </div>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
